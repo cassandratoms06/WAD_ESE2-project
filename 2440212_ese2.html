@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Women Empowerment — Community Portal</title>
+  <style>
+    :root{
+      --bg: linear-gradient(135deg, #ff69b4, #8a2be2, #1e90ff, #ffd700, #8b4513);
+      --card:#ffffffcc; --muted:#333; --accent:#8a2be2; --radius:12px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; background:var(--bg); color:#222; background-size:400% 400%; animation: gradientBG 15s ease infinite;}
+    @keyframes gradientBG {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .container{max-width:980px;margin:24px auto;padding:0 16px}
+    .site-header{background:rgba(255,255,255,0.15);backdrop-filter:blur(6px);padding:12px 0;text-align:center;border-radius:var(--radius);margin:0 12px 16px; border:2px solid #fff}
+    .site-header h1{margin:0;font-size:1.8rem;color:#fff;text-shadow:1px 1px 4px rgba(0,0,0,0.4)}
+    .tag{color:#ffd700;font-weight:bold;margin-top:4px;text-shadow:1px 1px 3px rgba(0,0,0,0.5)}
+    nav{display:flex;justify-content:center;gap:20px;background:rgba(0,0,0,0.4);padding:12px;border-radius:var(--radius);margin:0 12px 20px; border:2px solid #fff}
+    nav a{color:#fff;text-decoration:none;font-weight:bold;transition:color .3s}
+    nav a:hover{color:#ffd700}
+    .card{background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(20,20,50,0.2);margin-bottom:16px; border:2px solid #8a2be2}
+    .card img{max-width:100%;max-height:250px;object-fit:cover;border-radius:var(--radius);margin:12px 0; border:2px solid #ccc}
+    .form label{display:block;margin-bottom:10px;color:#8b008b;font-weight:600}
+    .form input[type=text], .form textarea, .form select, .form input[type=date]{width:100%;padding:10px;border:2px solid #8a2be2;border-radius:8px;font-size:0.95rem;background:#fff8f0}
+    .form-actions{display:flex;gap:8px;margin-top:8px}
+    button{background:linear-gradient(45deg,#ff69b4,#8a2be2,#1e90ff);color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;transition:transform 0.2s}
+    button:hover{transform:scale(1.05)}
+    button[disabled]{opacity:0.6;cursor:not-allowed}
+    .responsive-table{width:100%;border-collapse:collapse; border:2px solid #8a2be2}
+    .responsive-table thead{background:#8a2be2;color:white}
+    .responsive-table th,.responsive-table td{padding:10px;text-align:left;border:1px solid #ddd}
+    .actions button{background:transparent;color:#1e90ff;padding:6px 8px;border-radius:8px;text-decoration:underline}
+    .actions .delete{color:#d62828}
+    #message{margin-bottom:8px;color:#8b4513;font-weight:bold}
+    .site-footer{padding:12px 0;text-align:center;color:#fff;background:rgba(0,0,0,0.5);margin-top:20px; border-top:2px solid #fff}
+    @media (max-width:600px){.site-header h1{font-size:1.25rem}.form-actions{flex-direction:column} nav{flex-direction:column;gap:10px} }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Women Empowerment — Community Portal</h1>
+      <p class="tag">Skills • Safety • Health • Opportunities</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#mission">Mission</a>
+    <a href="#programForm">Add Program</a>
+    <a href="#programsTable">Programs</a>
+    <a href="#resources">Resources</a>
+  </nav>
+
+  <main class="container">
+    <section id="mission" class="intro card">
+      <h2>Our Mission</h2>
+      <img src="https://media.licdn.com/dms/image/v2/D4D12AQFIFhm5yTxPCg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1709881205636?e=2147483647&v=beta&t=GrccMOQBKElT7wsZEG1piYwVfiPpWRckO4WpEHuxOFQ" alt="Women Empowerment">
+      <p>The overarching mission of women's empowerment is to promote the all-round development of women by strengthening their safety, security, and empowerment through various initiatives and schemes, such as India's "Mission Shakti" and the "National Mission for Empowerment of Women". This involves fostering economic independence, ensuring protection from violence, supporting social well-being through health and education, and mainstreaming women's issues into policies and programs to enable them to become equal partners in nation-building. </p>
+    </section>
+
+    <section class="form card">
+      <h2>Add / Edit Program</h2>
+      <form id="programForm" novalidate>
+        <input type="hidden" id="programId" />
+
+        <label>
+          Program Title
+          <input type="text" id="title" name="title" required minlength="3" placeholder="e.g., Digital Literacy for Women">
+        </label>
+
+        <label>
+          Category
+          <select id="category" name="category" required>
+            <option value="">-- select --</option>
+            <option>Education & Skill Development</option>
+            <option>Health & Safety</option>
+            <option>Legal & Rights Awareness</option>
+            <option>Community & Leadership</option>
+          </select>
+        </label>
+
+        <label>
+          Short Description
+          <textarea id="description" name="description" rows="3" required minlength="10" placeholder="Brief description (10+ chars)"></textarea>
+        </label>
+
+        <label>
+          Date (start)
+          <input type="date" id="startDate" name="startDate" required>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="saveBtn">Save Program</button>
+          <button type="button" id="resetBtn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+<section id="about" class="about card">
+  <h2>About Women Empowerment</h2>
+  <p>
+    Women empowerment is about creating an environment where women can make
+    independent choices, access equal opportunities, and lead with confidence.
+    It involves ensuring access to quality education, healthcare, financial
+    independence, and legal rights. By breaking stereotypes, promoting digital
+    literacy, and fostering leadership, women can actively contribute to the
+    growth of families, communities, and the nation. Empowering women is not
+    just a social responsibility, but a powerful step toward building a more
+    inclusive and sustainable future.
+  </p>
+</section>
+
+
+    <section class="list card">
+      <h2>Community Programs</h2>
+      <img src="https://i.pinimg.com/736x/72/13/75/721375f780e2a1acb90181084a7dea61.jpg" alt="Community Support">
+      <div id="message" role="status" aria-live="polite"></div>
+      <table id="programsTable" class="responsive-table">
+        <thead>
+          <tr><th>Title</th><th>Category</th><th>Start Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="resources" class="resources card">
+      <h2>Resources</h2>
+      <img src="https://cdn.shopify.com/s/files/1/0113/7007/0116/files/Grey_Pink_Simple_Business_Leaders_Instagram_Post_1_480x480.jpg?v=1709801912" alt="Resources for Women">
+      <ul>
+        <li style="color:#8a2be2">Volunteer with local skill training centers</li>
+        <li style="color:#ff69b4">Join digital literacy workshops</li>
+        <li style="color:#1e90ff">Know your legal rights — consult local NGOs</li>
+      </ul>
+<div style="margin-top:16px; text-align:center;">
+  <button id="joinCommunityBtn" style="
+      background: linear-gradient(45deg,#1e90ff,#8a2be2,#ff69b4);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    ">
+    Find Women Empowerment Communities to Join
+  </button>
+</div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Women Empowerment</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const form = document.getElementById('programForm');
+    const resetBtn = document.getElementById('resetBtn');
+    const tableBody = document.querySelector('#programsTable tbody');
+    const message = document.getElementById('message');
+    const STORAGE_KEY = 'programs';
+
+    function loadPrograms(){ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    function savePrograms(data){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    function showMessage(text){ message.textContent = text; setTimeout(()=>{ if(message.textContent===text) message.textContent=''; },3000); }
+
+    function populateTable(){
+      const items = loadPrograms();
+      tableBody.innerHTML = '';
+      if(items.length===0){ tableBody.innerHTML = '<tr><td colspan="4">No programs yet — add one above.</td></tr>'; return; }
+      items.forEach((item,index)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(item.title)}</td>
+          <td>${escapeHtml(item.category)}</td>
+          <td>${item.startDate}</td>
+          <td class="actions">
+            <button onclick="editProgram(${index})">Edit</button>
+            <button class="delete" onclick="deleteProgram(${index})">Delete</button>
+          </td>`;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(s){ if(!s) return ''; return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])); }
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      const id = document.getElementById('programId').value;
+      const newProgram = {
+        title: document.getElementById('title').value.trim(),
+        category: document.getElementById('category').value,
+        description: document.getElementById('description').value.trim(),
+        startDate: document.getElementById('startDate').value
+      };
+      const items = loadPrograms();
+      if(id){ items[id] = newProgram; showMessage('Program updated successfully.'); }
+      else { items.push(newProgram); showMessage('Program added successfully.'); }
+      savePrograms(items);
+      form.reset();
+      document.getElementById('programId').value='';
+      populateTable();
+    });
+
+    resetBtn.addEventListener('click', ()=>{ form.reset(); document.getElementById('programId').value=''; });
+
+    window.editProgram = function(index){
+      const items = loadPrograms();
+      const item = items[index];
+      document.getElementById('programId').value = index;
+      document.getElementById('title').value = item.title;
+      document.getElementById('category').value = item.category;
+      document.getElementById('description').value = item.description;
+      document.getElementById('startDate').value = item.startDate;
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    window.deleteProgram = function(index){
+      if(!confirm('Delete this program?')) return;
+      const items = loadPrograms();
+      items.splice(index,1);
+      savePrograms(items);
+      showMessage('Program deleted');
+      populateTable();
+    }
+
+    populateTable();
+document.getElementById('joinCommunityBtn').addEventListener('click', ()=>{
+  // Could open a page, or show a modal. For now, open in new tab:
+  window.open('https://qween.in/blog/women-empowerment/top-8-women-communities-that-every-woman-must-join', '_blank');
+});
+
+  </script>
+</body>
+</html>
